@@ -1,7 +1,7 @@
 # ETL Tipo de Cambio USD/PEN
 
-[![CI](https://github.com/Getaway2022/etl-tipo-cambio/actions/workflows/ci.yml/badge.svg)](https://github.com/Getaway2022/etl-tipo-cambio/actions/workflows/ci.yml)
-[![ETL diario](https://github.com/Getaway2022/etl-tipo-cambio/actions/workflows/etl.yml/badge.svg)](https://github.com/Getaway2022/etl-tipo-cambio/actions/workflows/etl.yml)
+[![CI](https://github.com/Getaway2022/ETL-tipo_cambio/actions/workflows/ci.yml/badge.svg)](https://github.com/Getaway2022/ETL-tipo_cambio/actions/workflows/ci.yml)
+[![ETL diario](https://github.com/Getaway2022/ETL-tipo_cambio/actions/workflows/etl.yml/badge.svg)](https://github.com/Getaway2022/ETL-tipo_cambio/actions/workflows/etl.yml)
 ![Python](https://img.shields.io/badge/python-3.11%20%7C%203.12%20%7C%203.13-blue)
 
 Pipeline de datos automatizado que **todos los días hábiles** descarga el tipo de cambio oficial
@@ -50,7 +50,7 @@ GitHub Actions · Docker Compose
 ## Estructura
 
 ```
-etl-tipo-cambio/
+ETL-tipo_cambio/
 ├── etl_tipo_cambio/
 │   ├── __main__.py      # CLI: python -m etl_tipo_cambio
 │   ├── config.py        # configuración por variables de entorno
@@ -72,8 +72,8 @@ etl-tipo-cambio/
 ## Ejecutar en local
 
 ```bash
-git clone https://github.com/Getaway2022/etl-tipo-cambio.git
-cd etl-tipo-cambio
+git clone https://github.com/Getaway2022/ETL-tipo_cambio.git
+cd ETL-tipo_cambio
 python -m venv .venv
 # Windows: .venv\Scripts\activate   |   Linux/Mac: source .venv/bin/activate
 pip install -r requirements-dev.txt
