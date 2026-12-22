@@ -1,0 +1,56 @@
+name: ETL diario - tipo de cambio
+
+on:
+  schedule:
+    # De lunes a viernes a las 23:00 UTC = 18:00 hora de Lima (el BCRP publica el dato del día por la tarde).
+    - cron: "0 23 * * 1-5"
+  workflow_dispatch:
+    inputs:
+      days:
+        description: "Días hacia atrás a descargar (útil para cargar histórico)"
+        required: false
+        default: "10"
+
+# Evita que dos ejecuciones escriban a la vez en la base de datos.
+concurrency:
+  group: etl-tipo-cambio
+  cancel-in-progress: false
+
+jobs:
+  etl:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+          cache: pip
+          cache-dependency-path: requirements.txt
+
+      - run: pip install -r requirements.txt
+
+      - name: Ejecutar pipeline
+        env:
+          DATABASE_URL: ${{ secrets.DATABASE_URL }}
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+          TELEGRAM_CHAT_ID: ${{ secrets.TELEGRAM_CHAT_ID }}
+          SMTP_HOST: ${{ secrets.SMTP_HOST }}
+          SMTP_PORT: ${{ secrets.SMTP_PORT }}
+          SMTP_USER: ${{ secrets.SMTP_USER }}
+          SMTP_PASSWORD: ${{ secrets.SMTP_PASSWORD }}
+          EMAIL_FROM: ${{ secrets.EMAIL_FROM }}
+          EMAIL_TO: ${{ secrets.EMAIL_TO }}
+          NOTIFY_MODE: ${{ vars.NOTIFY_MODE }}
+          ALERT_THRESHOLD_PCT: ${{ vars.ALERT_THRESHOLD_PCT }}
+          DAYS_BACK: ${{ inputs.days }}
+        run: python -m etl_tipo_cambio --csv data/tipo_cambio.csv
+
+      - name: Guardar CSV del histórico
+        if: success()
+        uses: actions/upload-artifact@v4
+        with:
+          name: tipo-cambio-${{ github.run_number }}
+          path: data/tipo_cambio.csv
+          retention-days: 30
